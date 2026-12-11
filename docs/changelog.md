@@ -2,6 +2,13 @@
 
 Changelog for the documentation see: [The Landscaping System Docs on Github](https://github.com/ludicdrive/landscaping-system-docs)
 
+## Version 9.1 (Landscaping System)
+
+- Feature: UE 5.9 compatibility
+- Bugfix: [Seamless Tiling](heights.md?id=seamless-horizontal-tiling) left a visible gap or overlap and a height step at the borders of split rasters. Neighbouring tiles now share the exact same edge samples and are placed on a grid, so terrain and heights meet seamlessly
+- Bugfix: split raster tiles could be placed on the wrong side along Y for north-up data
+- Bugfix: importing read-only raster files failed. Source rasters are now opened read-only and mosaics are written to separate writable files
+
 ## Version 9.0 (Landscaping System) / Version 4.0 (Landscaping Mapbox)
 
 - Feature: [Automation](automation.md?id=automation) - drive the plugin from Python, including through an AI agent
