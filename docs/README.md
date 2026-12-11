@@ -28,5 +28,5 @@ Landscaping System - Unreal Engine Editor Plugin
 
 ## Current Version
 
-[Landscaping System](https://www.fab.com/listings/86a38d14-bab9-4a62-83c5-dffad027684c): 9.0  
+[Landscaping System](https://www.fab.com/listings/86a38d14-bab9-4a62-83c5-dffad027684c): 9.1  
 [Landscaping Mapbox](https://www.fab.com/listings/8e8a3563-5c98-4fc5-b64f-7eaaec963f13): 4.0
