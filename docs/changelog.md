@@ -2,6 +2,11 @@
 
 Changelog for the documentation see: [The Landscaping System Docs on Github](https://github.com/ludicdrive/landscaping-system-docs)
 
+## Version 9.1.1 (Landscaping System)
+
+- Feature: Weightmap creation from vector data with Python [Creating Weightmaps](automation.md?id=creating-weightmaps)
+- Bugfix: Import Landscapes with Python in a blank scene without any prior Landscapes
+
 ## Version 9.1 (Landscaping System)
 
 - Feature: UE 5.9 compatibility
