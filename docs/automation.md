@@ -201,6 +201,53 @@ Calling this without raster data loaded returns an error rather than doing nothi
 
 > :bulb: __Good to know__: `material` is optional and falls back to the Level's Landscape material. Weightmap layers can be passed through `material_layers`. See [Landscape Material](landcover.md?id=landcover) for what the layers do. :bulb:
 
+## Creating Weightmaps
+
+Weightmaps paint landuse feature classes into Landscape material layers. This runs after the Landscapes exist and after a landuse import filled the tiles:
+
+```python
+# 1. Import the landuse polygons first; the layers refer to their feature classes.
+landuse = unreal.LandscapingImportRequest()
+landuse.files = ["D:/data/landuse.shp"]
+landuse.kind = unreal.LandscapingAutomationImportKind.LANDUSE
+landuse.tile_indices = [0]
+landscaping.automation_import_files(landuse)
+
+# 2. Describe one layer per material layer that should receive weights.
+forest = unreal.LandscapingMaterialLayerParams()
+forest.name = "forest_floor"
+forest.weight_blended = True
+forest_type = unreal.LandscapingLanduseParams()
+forest_type.landuse_type = "forest"
+forest_type.active = True
+forest.landuse_types = [forest_type]
+
+settlement = unreal.LandscapingMaterialLayerParams()
+settlement.name = "settlement"
+settlement.weight_blended = True
+for feature in ("residential", "commercial", "industrial"):
+    entry = unreal.LandscapingLanduseParams()
+    entry.landuse_type = feature
+    settlement.landuse_types.append(entry)
+
+# The default layer catches every cell no other layer claimed.
+base = unreal.LandscapingMaterialLayerParams()
+base.name = "base"
+base.weight_blended = True
+
+request = unreal.LandscapingWeightmapRequest()
+request.tile_indices = [0]
+request.default_layer = "base"
+request.material_layers = [forest, settlement, base]
+landscaping.automation_create_weightmaps(request)
+```
+
+The layers are applied in the order they appear in `material_layers`. A cell claimed by an earlier layer keeps that weight, so put specific classes before generic ones; the default layer is always filled last with whatever is left. Only layers with `weight_blended = True` and a non-empty `landuse_types` list are painted from shapes, and a layer has to exist in the Landscape material, otherwise it cannot be registered as a target layer.
+
+`feature_classes` from the landuse import result lists the names to use: the script should skip classes the file does not contain and warn about mapped layers that never register.
+
+> :bulb: __Good to know__: `default_layer` must also appear in `material_layers`; it is where the remaining weight goes. If it is empty, the first entry of `material_layers` is used. :bulb: :bulb: __Good to know__: `material` is optional and falls back to the Level's Landscape material. :bulb:
+
 ## Creating Actors, Splines and Blueprints
 
 Requires vector data imported first, and at least one of a Spline Mesh, an Actor or Blueprint Class, or painting a material layer:
@@ -370,7 +417,6 @@ bAllowAutomationWrites=True
 
 The following have no scripted entry point and still need the UI:
 
-- Weightmap creation on its own, without creating Landscapes.
 - Applying satellite imagery from an imported image file. The file import works, turning the images into decals does not. A Mapbox download does apply imagery, see above.
 - The coordinate reference system check, which asks the user a question before edit layers are applied.
 
